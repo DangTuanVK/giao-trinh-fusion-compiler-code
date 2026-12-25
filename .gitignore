@@ -1,0 +1,23 @@
+# Dữ liệu của Synopsys do lay_du_lieu.sh chép vào: KHÔNG đưa lên kho công khai
+lab/rtl/*
+!lab/rtl/SRAM2RW16x4_wrapper.v
+lab/sdc/*
+!lab/sdc/bit_slice.sdc
+lab/upf/
+lab/setup/dft_signal.tcl
+
+# Kết quả chạy
+lab/checkpoints/
+lab/output/
+lab/expected/
+lab/tmp/
+*.ndm
+*.nlib/
+HDL_LIBRARIES/
+*.svf
+*.log
+fc_command.log
+fc_output.txt
+crte_*.txt
+Synopsys_stack_trace_*.txt
+legalizer_debug_plots/
