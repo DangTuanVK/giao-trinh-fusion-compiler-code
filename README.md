@@ -67,6 +67,12 @@ do chuỗi chạy luồng tạo ra, nên chạy chuỗi trước:
 | `thu_upf.tcl` | Luồng đa điện áp trên bit_slice | RTL và UPF | thư viện riêng | 15 |
 | `thu_dft.tcl` | So ba biến thể chèn DFT trên bit_slice | RTL | thư viện riêng | 16 |
 
+**Tiện ích Tcl**
+
+| Script | Việc | Đọc | Sinh ra | Chương |
+|---|---|---|---|---|
+| `tcl_tom_tat_qor.tcl` | Bảng tóm tắt WNS, vi phạm và số ô từ các file report_qor | file báo cáo | bảng in ra màn hình | pl H |
+
 **Script đo, không lưu gì vào checkpoint**
 
 | Script | Việc | Đọc | Sinh ra | Chương |
