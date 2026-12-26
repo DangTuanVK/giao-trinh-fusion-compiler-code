@@ -189,6 +189,8 @@ set_pg_strategy S_rail -core \
     -blockage  {{macros_with_keepout: $all_macros}} \
     -pattern   {{pattern: P_rail} {nets: {VSS VDD}}} \
     -extension {{stop: outermost_ring} {direction: L B R T}}
+# LOI DA BIET, giu lai de so trong sach khop: "adjacent" de troi moi ray M1.
+# Lam that thi dung {intersection: all}. Xem muc "Ray M1 khong noi len luoi", Chuong 8.
 set_pg_strategy_via_rule S_rail_via -via_rule {{intersection: adjacent} {via_master: default}}
 compile_pg -strategies {S_rail} -via_rule {S_rail_via}
 puts "CK| shape sau rail     = [sizeof_collection [get_shapes -quiet -filter {net_type==power||net_type==ground}]]"

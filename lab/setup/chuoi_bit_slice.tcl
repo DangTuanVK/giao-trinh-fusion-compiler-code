@@ -107,6 +107,8 @@ if {![buoc pg         macro_place pg          {
   create_pg_std_cell_conn_pattern P_rail
   set_pg_strategy S_rail -core -pattern {{pattern: P_rail} {nets: {VSS VDD}}} \
       -extension {{stop: outermost_ring} {direction: L B R T}}
+  # LOI DA BIET, giu lai de so trong sach khop: "adjacent" de troi moi ray M1.
+  # Lam that thi dung {intersection: all}. Xem muc "Ray M1 khong noi len luoi", Chuong 8.
   set_pg_strategy_via_rule S_rail_via -via_rule {{intersection: adjacent} {via_master: default}}
   compile_pg -strategies {S_rail} -via_rule {S_rail_via}
   redirect $LAB_ROOT/expected/bit_slice/check_pg_drc.rpt {catch {check_pg_drc -ignore_std_cells}}
@@ -121,6 +123,8 @@ if {![buoc route_auto     clock_opt_opto route_auto    {route_auto
 if {![buoc route_opt      route_auto    route_opt      {route_opt
   redirect $LAB_ROOT/expected/bit_slice/drc_route_opt.rpt {catch {check_routes}}}]} { exit }
 if {![buoc chip_finish    route_opt     chip_finish    {
+  # LOI DA BIET, giu lai de so trong sach khop: mau nay bat ca o DHFILL cao hai hang,
+  # chung chong len nhau. Lam that thi dung */SHFILL*. Xem Chuong 13.
   catch {create_stdcell_fillers -lib_cells [get_lib_cells */*FILL*]}
   catch {connect_pg_net}
   # 2026-07-31: ten dung la add_, khong phai create_. Xem chuoi_luong.tcl

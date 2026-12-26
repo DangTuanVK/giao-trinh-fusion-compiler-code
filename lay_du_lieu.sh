@@ -26,5 +26,5 @@ done
   echo 'catch {set_scan_element false [get_cells -hierarchical -filter "ref_name==reset_sync"]}'
 } > lab/setup/dft_signal.tcl
 for n in $(seq -w 1 23); do mkdir -p lab/expected/ch$n; done
-for n in bit_slice cam_dff_hvt ccd_off chu_ky gui hinh hinh2 place_pins t15; do mkdir -p lab/expected/$n; done
+for n in bit_slice cam_dff_hvt ccd_off chu_ky gui hinh hinh2 mcmm place_pins t15; do mkdir -p lab/expected/$n; done
 echo "Xong: $(ls lab/rtl/*.v | wc -l) file RTL, $(ls lab/sdc/*.sdc | wc -l) SDC, $(ls lab/upf/*.upf | wc -l) UPF."

@@ -101,6 +101,8 @@ if {[giai_doan "route_opt" route_auto route_opt ch12 {
 # T2.7 (chuong 13): chip_finish va write_data
 ################################################################################
 if {[giai_doan "chip_finish" route_opt chip_finish ch13 {
+  # LOI DA BIET, giu lai de so trong sach khop: mau nay bat ca o DHFILL cao hai hang,
+  # chung chong len nhau. Lam that thi dung */SHFILL*. Xem Chuong 13.
   catch {create_stdcell_fillers -lib_cells [get_lib_cells */*FILL*] }
   catch {connect_pg_net}
   # 2026-07-31: ten dung la add_, khong phai create_. Ban chay 2026-07-30

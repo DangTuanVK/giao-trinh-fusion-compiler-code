@@ -175,6 +175,8 @@ doc_check_routes $OUT/drc_route_opt_cam.rpt route_opt
 # 6/6 chip_finish va write_data
 ################################################################################
 if {[giai_doan "chip_finish_cam" route_opt_cam chip_finish_cam {
+  # LOI DA BIET, giu lai de so trong sach khop: mau nay bat ca o DHFILL cao hai hang,
+  # chung chong len nhau. Lam that thi dung */SHFILL*. Xem Chuong 13.
   catch {create_stdcell_fillers -lib_cells [get_lib_cells */*FILL*]}
   catch {connect_pg_net}
   catch {add_redundant_vias}

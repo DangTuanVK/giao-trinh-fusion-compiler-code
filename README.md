@@ -59,6 +59,16 @@ do chuỗi chạy luồng tạo ra, nên chạy chuỗi trước:
 | `chuoi_ccd_off.tcl` | clock_opt với CCD tắt | place_opt_pp | hai nhãn đuôi _noccd | 11 |
 | `chuoi_t15.tcl` | place_opt với chu kỳ 1,5 ns | pin_place | place_opt_t15 | 23 |
 | `chuoi_luong_cam.tcl` | Chạy lại sáu bước với DFFARX1_HVT bị cấm | pin_place | các nhãn đuôi _cam | 14, 23 |
+| `chuoi_bit_slice_mcmm.tcl` | bit_slice với hai corner và mạng nguồn đã sửa | RTL | thư viện bit_slice_mcmm | 6, 8, 13 |
+| `eco_hold.tcl` | ECO sửa đường hold mà PrimeTime báo | chip_finish (bit_slice_mcmm) | nhãn eco_hold | 21 |
+
+**Kiểm bằng công cụ ký duyệt**
+
+| Script | Việc | Đọc | Sinh ra | Chương |
+|---|---|---|---|---|
+| `ky_duyet_icv.tcl` | Antenna, DRC và chèn kim loại, cần IC Validator | route_opt, chip_finish (bit_slice_mcmm) | bản sao trong run_ky_duyet | 13 |
+| `ky_duyet_fm.tcl` | So RTL với netlist cuối, chạy bằng fm_shell | netlist và SVF | báo cáo | 13, 21 |
+| `ky_duyet_pt.tcl` | Tính lại định thời từng corner, chạy bằng pt_shell | netlist, SDC, SPEF | báo cáo | 14, 21 |
 
 **Thử nghiệm riêng**
 
@@ -84,6 +94,9 @@ do chuỗi chạy luồng tạo ra, nên chạy chuỗi trước:
 | `do_bo_sung.tcl` | Các số lẻ của bảng ở Chương 10 và 11 | nhiều nhãn | báo cáo | 10, 11 |
 | `do_le_cam.tcl` | Vì sao còn 3.577 vi phạm hợp lệ hóa: thử lề cấm của SRAM | compile, place_opt | báo cáo | 10 |
 | `do_pvt.tcl` | Pane của thư viện và hai corner thật | route_opt (bit_slice) | báo cáo | 6 |
+| `do_noi_nguon.tcl` | Ray M1 có nối lên lưới không, ô chuẩn nào hở nguồn | route_opt (nhiều thư viện) | báo cáo | 8 |
+| `do_o_dem.tcl` | Hai danh sách ô đệm: có và không có loại cao hai hàng | route_opt (bit_slice) | báo cáo | 13 |
+| `do_mcmm_hold.tcl` | Bật kiểm hold ở corner chậm cho kết quả hai corner | chip_finish (bit_slice_mcmm) | báo cáo | 6, 14 |
 | `do_chu_ky.tcl` | WNS theo chu kỳ clock, chín điểm | route_opt_pp | báo cáo | 23 |
 | `do_duong_toi_han.tcl` | Đường tới hạn của bit_coin kèm đường clock | route_opt_pp | báo cáo | 14 |
 | `do_setup_lon.tcl` | Vì sao setup lớn, bước 1: độ dốc và khảo sát đường vi phạm | route_opt_pp | báo cáo | 14 |
