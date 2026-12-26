@@ -82,12 +82,14 @@ do chuỗi chạy luồng tạo ra, nên chạy chuỗi trước:
 | `do_core_bit_slice.tcl` | Lõi và khuôn của bit_slice | pg | báo cáo | 7 |
 | `tra_rule_drc.tcl` | Tên luật thật bị vi phạm, đọc từ error data | pg | báo cáo | 8, pl C |
 | `do_bo_sung.tcl` | Các số lẻ của bảng ở Chương 10 và 11 | nhiều nhãn | báo cáo | 10, 11 |
+| `do_le_cam.tcl` | Vì sao còn 3.577 vi phạm hợp lệ hóa: thử lề cấm của SRAM | compile, place_opt | báo cáo | 10 |
 | `do_pvt.tcl` | Pane của thư viện và hai corner thật | route_opt (bit_slice) | báo cáo | 6 |
 | `do_chu_ky.tcl` | WNS theo chu kỳ clock, chín điểm | route_opt_pp | báo cáo | 23 |
 | `do_duong_toi_han.tcl` | Đường tới hạn của bit_coin kèm đường clock | route_opt_pp | báo cáo | 14 |
 | `do_setup_lon.tcl` | Vì sao setup lớn, bước 1: độ dốc và khảo sát đường vi phạm | route_opt_pp | báo cáo | 14 |
 | `do_setup_lon2.tcl` | Bước 2: so setup của ba ngưỡng | route_opt_pp | báo cáo | 14 |
 | `do_setup_lon3.tcl` | Bước 3: đổi 649 ô trong bộ nhớ rồi tính lại | route_opt_pp | báo cáo | 14 |
+| `do_hold.tcl` | Các đường vi phạm hold: ô phát, ô bắt, độ trễ clock | route_opt_pp | báo cáo | 14 |
 
 **Chụp ảnh giao diện**
 
