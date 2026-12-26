@@ -75,6 +75,7 @@ do chuỗi chạy luồng tạo ra, nên chạy chuỗi trước:
 | Script | Việc | Đọc | Sinh ra | Chương |
 |---|---|---|---|---|
 | `thu_upf.tcl` | Luồng đa điện áp trên bit_slice | RTL và UPF | thư viện riêng | 15 |
+| `thu_abstract.tcl` | Tạo abstract và frame view, kiểm thay đổi có lưu được không | route_opt (bit_slice) | bản sao trong lab/tmp | 19 |
 | `thu_dft.tcl` | So ba biến thể chèn DFT trên bit_slice | RTL | thư viện riêng | 16 |
 
 **Tiện ích Tcl**
@@ -102,6 +103,8 @@ do chuỗi chạy luồng tạo ra, nên chạy chuỗi trước:
 | `do_setup_lon.tcl` | Vì sao setup lớn, bước 1: độ dốc và khảo sát đường vi phạm | route_opt_pp | báo cáo | 14 |
 | `do_setup_lon2.tcl` | Bước 2: so setup của ba ngưỡng | route_opt_pp | báo cáo | 14 |
 | `do_setup_lon3.tcl` | Bước 3: đổi 649 ô trong bộ nhớ rồi tính lại | route_opt_pp | báo cáo | 14 |
+| `do_pba_derate.tcl` | GBA so với PBA và ảnh hưởng của derating trên bit_slice | chip_finish (bit_slice_mcmm) | báo cáo | 14 |
+| `do_pba_bit_coin.tcl` | Ba chế độ -pba_mode trên bit_coin | route_opt, route_opt_cam | báo cáo | 14 |
 | `do_hold.tcl` | Các đường vi phạm hold: ô phát, ô bắt, độ trễ clock | route_opt_pp | báo cáo | 14 |
 
 **Chụp ảnh giao diện**

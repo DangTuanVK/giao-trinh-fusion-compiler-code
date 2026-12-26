@@ -15,7 +15,8 @@ puts "o la truoc = [sizeof_collection [get_cells -hier -quiet \
 create_abstract -read_only
 create_frame
 
-# 3. Kiem xem con luu duoc khong
+# 3. Sua roi kiem xem con luu duoc khong
+create_cell o_thu [get_lib_cells */NAND2X0_RVT]
 if {[catch {save_block} e]} {
   puts "save_block LOI: $e"
 } else {
@@ -26,8 +27,15 @@ if {[catch {save_block} e]} {
 copy_block -from bit_slice/route_opt -to bit_slice/thu_ch19b
 open_block bit_slice/thu_ch19b
 create_abstract
+create_cell o_thu [get_lib_cells */NAND2X0_RVT]
 if {[catch {save_block} e]} {
   puts "save_block LOI (dung nhu du doan): $e"
 } else {
   puts "save_block OK"
 }
+puts "save_lib tra ve: [save_lib]"
+
+# 5. Dong han roi mo lai: o vua them con khong?
+close_blocks -force -purge bit_slice/thu_ch19b
+open_block -read bit_slice/thu_ch19b
+puts "o_thu sau khi mo lai = [sizeof_collection [get_cells -quiet o_thu]]"
