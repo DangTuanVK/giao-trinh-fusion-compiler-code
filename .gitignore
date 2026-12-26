@@ -3,6 +3,7 @@ lab/rtl/*
 !lab/rtl/SRAM2RW16x4_wrapper.v
 lab/sdc/*
 !lab/sdc/bit_slice.sdc
+!lab/sdc/bit_top.sdc
 lab/upf/
 lab/setup/dft_signal.tcl
 

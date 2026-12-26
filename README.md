@@ -62,12 +62,32 @@ do chuỗi chạy luồng tạo ra, nên chạy chuỗi trước:
 | `chuoi_bit_slice_mcmm.tcl` | bit_slice với hai corner và mạng nguồn đã sửa | RTL | thư viện bit_slice_mcmm | 6, 8, 13 |
 | `eco_hold.tcl` | ECO sửa đường hold mà PrimeTime báo | chip_finish (bit_slice_mcmm) | nhãn eco_hold | 21 |
 
+**Dựng lại mạng nguồn của bit_coin**
+
+| Script | Việc | Đọc | Sinh ra | Chương |
+|---|---|---|---|---|
+| `pg_bit_coin_sua.tcl` | Mạng nguồn không trôi, không thiếu via, không sinh lỗi vẽ | macro_place | thư viện bit_coin_pg | 8 |
+| `chuoi_luong_pg.tcl` | place_opt tới GDSII trên mạng nguồn đó | pin_place (bit_coin_pg) | place_opt tới chip_finish | 8, 23 |
+
+**Luồng phân cấp trên bit_top**
+
+| Script | Việc | Đọc | Sinh ra | Chương |
+|---|---|---|---|---|
+| `phan_cap_1.tcl` | Đọc RTL, chia ràng buộc cho 32 khối | RTL | split/ | 19, 20 |
+| `phan_cap_2.tcl` | Tạo khối mềm, tạo hình khối, đặt chân khối | kết quả phần 1 | top.nlib và khoi/ | 19, 20 |
+| `phan_cap_3.tcl` | Ước lượng định thời và chia ngân sách | kết quả phần 2 | ngan_sach/ | 19, 20 |
+| `phan_cap_4.tcl` | Hiện thực một khối theo ngân sách, tạo abstract và frame | kết quả phần 3 | khoi/ | 19, 20 |
+| `phan_cap_5.tcl` | Hiện thực mức top với abstract, rồi kiểm cả chip bằng design view | kết quả phần 4 | top.nlib, báo cáo | 19, 20 |
+| `phan_cap_soi.tcl` | Phân loại vi phạm ở mức top và trong khối, so abstract với design view | kết quả phần 5 | số liệu in ra màn hình | 20 |
+| `phan_cap_phang.tcl` | Đối chứng: cùng netlist, chạy phẳng | kết quả phần 1 | báo cáo | 20 |
+
 **Kiểm bằng công cụ ký duyệt**
 
 | Script | Việc | Đọc | Sinh ra | Chương |
 |---|---|---|---|---|
 | `ky_duyet_icv.tcl` | Antenna, DRC và chèn kim loại, cần IC Validator | route_opt, chip_finish (bit_slice_mcmm) | bản sao trong run_ky_duyet | 13 |
 | `ky_duyet_fm.tcl` | So RTL với netlist cuối, chạy bằng fm_shell | netlist và SVF | báo cáo | 13, 21 |
+| `fm_eco_chuc_nang.tcl` | So netlist trước và sau một ECO đổi chức năng, chạy bằng fm_shell | hai netlist | báo cáo | 21 |
 | `ky_duyet_pt.tcl` | Tính lại định thời từng corner, chạy bằng pt_shell | netlist, SDC, SPEF | báo cáo | 14, 21 |
 
 **Thử nghiệm riêng**
@@ -75,6 +95,9 @@ do chuỗi chạy luồng tạo ra, nên chạy chuỗi trước:
 | Script | Việc | Đọc | Sinh ra | Chương |
 |---|---|---|---|---|
 | `thu_upf.tcl` | Luồng đa điện áp trên bit_slice | RTL và UPF | thư viện riêng | 15 |
+| `thu_upf_top.tcl` | Nạp UPF mức top của bit_coin rồi chạy check_mv_design | RTL và UPF | báo cáo | 15 |
+| `do_voltage_area.tcl` | Tạo hai voltage area rồi kiểm ô có nằm đúng vùng không | compile_mv | báo cáo và ảnh | 15 |
+| `do_eco_bai_tap.tcl` | Bốn bài ECO của Chương 21, chọn bằng biến BAI | route_opt (bit_slice_mcmm) | bản sao và báo cáo | 21 |
 | `thu_abstract.tcl` | Tạo abstract và frame view, kiểm thay đổi có lưu được không | route_opt (bit_slice) | bản sao trong lab/tmp | 19 |
 | `thu_dft.tcl` | So ba biến thể chèn DFT trên bit_slice | RTL | thư viện riêng | 16 |
 
@@ -105,6 +128,9 @@ do chuỗi chạy luồng tạo ra, nên chạy chuỗi trước:
 | `do_setup_lon3.tcl` | Bước 3: đổi 649 ô trong bộ nhớ rồi tính lại | route_opt_pp | báo cáo | 14 |
 | `do_pba_derate.tcl` | GBA so với PBA và ảnh hưởng của derating trên bit_slice | chip_finish (bit_slice_mcmm) | báo cáo | 14 |
 | `do_pba_bit_coin.tcl` | Ba chế độ -pba_mode trên bit_coin | route_opt, route_opt_cam | báo cáo | 14 |
+| `do_loi_nen.tcl` | Lỗi nền của check_pg_drc thuộc luật nào, khối nào | pg (bit_coin_pg) | số liệu in ra màn hình | 8, pl C |
+| `do_de_ngo.tcl` | Các phép đo cho đáp án Phụ lục G, chọn bằng biến BAI | nhiều nhãn | số liệu in ra màn hình | pl G |
+| `do_saif.tcl` | Công suất với hoạt độ mô phỏng, cần VCS | route_opt (bit_slice_mcmm) | báo cáo | 18 |
 | `do_hold.tcl` | Các đường vi phạm hold: ô phát, ô bắt, độ trễ clock | route_opt_pp | báo cáo | 14 |
 
 **Chụp ảnh giao diện**
@@ -115,6 +141,7 @@ do chuỗi chạy luồng tạo ra, nên chạy chuỗi trước:
 | `chup_gui_cua_so.tcl` | Ảnh cả cửa sổ ứng dụng, cần màn hình ảo | pg | ảnh PNG | 3 |
 | `chup_hinh_sach.tcl` | Ảnh mặt bằng theo nhãn, chạy -batch | tùy biến LAB_NHAN | ảnh PNG | 7, 8, 11 tới 13 |
 | `chup_hinh_sach2.tcl` | Ảnh phóng to, theo lớp, tô màu theo thuộc tính | nhiều nhãn | ảnh PNG | 8, 10, 12 tới 14, 18 tới 20 |
+| `chup_hinh_sach3.tcl` | Ảnh hai miền clock, giai đoạn compile, ECO, phân cấp | nhiều nhãn | ảnh PNG | 5, 9, 20, 21 |
 
 ## Bài thực hành theo chương
 
