@@ -66,8 +66,9 @@ do chuỗi chạy luồng tạo ra, nên chạy chuỗi trước:
 
 | Script | Việc | Đọc | Sinh ra | Chương |
 |---|---|---|---|---|
-| `pg_bit_coin_sua.tcl` | Mạng nguồn không trôi, không thiếu via, không sinh lỗi vẽ | macro_place | thư viện bit_coin_pg | 8 |
-| `chuoi_luong_pg.tcl` | place_opt tới GDSII trên mạng nguồn đó | pin_place (bit_coin_pg) | place_opt tới chip_finish | 8, 23 |
+| `pg_bit_coin_sua.tcl` | Mạng nguồn không trôi, không thiếu via, không sinh lỗi vẽ | macro_place | thư viện bit_coin_pg, hoặc bit_coin_hep với BAN=hep | 8 |
+| `va_chong_via.tcl` | Thử thu hẹp chồng via M6 xuống M1 rồi đi dây lại, trên bản sao | route_opt (bit_coin_pg) | thư viện bit_coin_via | 8 |
+| `chuoi_luong_pg.tcl` | place_opt tới GDSII trên mạng nguồn đó; BAN=hep thì thêm ô tie | pin_place (bit_coin_pg, bit_coin_hep) | place_opt tới chip_finish | 8, 23 |
 
 **Luồng phân cấp trên bit_top**
 
@@ -128,6 +129,7 @@ do chuỗi chạy luồng tạo ra, nên chạy chuỗi trước:
 | `do_setup_lon3.tcl` | Bước 3: đổi 649 ô trong bộ nhớ rồi tính lại | route_opt_pp | báo cáo | 14 |
 | `do_pba_derate.tcl` | GBA so với PBA và ảnh hưởng của derating trên bit_slice | chip_finish (bit_slice_mcmm) | báo cáo | 14 |
 | `do_pba_bit_coin.tcl` | Ba chế độ -pba_mode trên bit_coin | route_opt, route_opt_cam | báo cáo | 14 |
+| `do_loi_day_pg.tcl` | Lỗi đi dây còn lại thuộc loại nào, lớp nào, net nào | route_opt (bit_coin_pg, bit_coin_hep) | số liệu in ra màn hình | 8 |
 | `do_loi_nen.tcl` | Lỗi nền của check_pg_drc thuộc luật nào, khối nào | pg (bit_coin_pg) | số liệu in ra màn hình | 8, pl C |
 | `do_de_ngo.tcl` | Các phép đo cho đáp án Phụ lục G, chọn bằng biến BAI | nhiều nhãn | số liệu in ra màn hình | pl G |
 | `do_saif.tcl` | Công suất với hoạt độ mô phỏng, cần VCS | route_opt (bit_slice_mcmm) | báo cáo | 18 |

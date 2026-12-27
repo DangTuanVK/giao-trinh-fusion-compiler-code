@@ -17,19 +17,22 @@
 #      ray M1 trong khe do bi troi: dat them mot dai M6 rong 0,3 um cho moi khe.
 ################################################################################
 source [file join [file dirname [file normalize [info script]]] fc_setup.tcl]
-set D bit_coin ; set EXP $LAB_ROOT/expected/bit_coin_pg ; file mkdir $EXP
+# BAN=pg  (mac dinh): chong via cua ray rong bang dai M8 (4,55 um), ban dau tien cua sach.
+# BAN=hep           : chong via chi rong bang dai M6 (1,07 um), bo di day khong bi chan.
+set BAN [expr {[info exists env(BAN)] ? $env(BAN) : "pg"}]
+set D bit_coin ; set EXP $LAB_ROOT/expected/bit_coin_$BAN ; file mkdir $EXP
 set T0 [clock seconds]
 proc pgnet {} { return {net_type==power||net_type==ground} }
 proc moc {t} { puts "PG| $t : shape [sizeof_collection [get_shapes -quiet -filter [pgnet]]], via [sizeof_collection [get_vias -quiet -filter [pgnet]]], [expr {[clock seconds]-$::T0}] giay" }
 
 open_lib -read $LAB_ROOT/checkpoints/$D.nlib
-lab_create_lib $LAB_ROOT/checkpoints/${D}_pg.nlib
+lab_create_lib $LAB_ROOT/checkpoints/${D}_$BAN.nlib
 # Du lieu ky sinh nam o cap thu vien, copy_block khong mang theo.
 set td $SAED32/tech ; set map $td/saed32nm_tf_itf_tluplus.map
 read_parasitic_tech -layermap $map -tlup $td/saed32nm_1p9m_Cmax.lv.nxtgrd -name maxTLU
 read_parasitic_tech -layermap $map -tlup $td/saed32nm_1p9m_Cmin.lv.nxtgrd -name minTLU
-copy_block -from $D.nlib:$D/macro_place -to ${D}_pg.nlib:$D/macro_place
-current_lib ${D}_pg.nlib
+copy_block -from $D.nlib:$D/macro_place -to ${D}_$BAN.nlib:$D/macro_place
+current_lib ${D}_$BAN.nlib
 close_lib $D.nlib -force
 copy_block -from $D/macro_place -to $D/pg ; open_block $D/pg
 current_corner slow ; set_parasitic_parameters -early_spec maxTLU -late_spec maxTLU
@@ -86,8 +89,15 @@ moc M5/M6
 create_pg_std_cell_conn_pattern P_rail
 set_pg_strategy S_rail -core -blockage {{macros_with_keepout: $am}} -pattern {{pattern: P_rail} {nets: {VSS VDD}}} \
     -extension {{stop: outermost_ring} {direction: L B R T}}
-set_pg_strategy_via_rule S_rail_via -via_rule {{intersection: all} {via_master: default}}
-compile_pg -strategies {S_rail} -via_rule {S_rail_via}
+if {$BAN eq "hep"} {
+  set_pg_strategy_via_rule S_rail_via -via_rule {{{intersection: undefined} {via_master: NIL}}}
+  compile_pg -strategies {S_rail} -via_rule {S_rail_via}
+  # -drc no_check: phep kiem cua lenh nay bac het 102.659 giao diem; check_pg_drc o cuoi moi la can cu
+  create_pg_vias -nets {VDD VSS} -from_layers M6 -to_layers M1 -from_types stripe -to_types lib_cell_pin_connect -drc no_check
+} else {
+  set_pg_strategy_via_rule S_rail_via -via_rule {{intersection: all} {via_master: default}}
+  compile_pg -strategies {S_rail} -via_rule {S_rail_via}
+}
 moc ray
 
 # Cac doan ray M1 ngan trong khe hep giua hai SRAM: khong dai M6 nao cung net di qua.

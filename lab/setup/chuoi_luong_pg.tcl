@@ -11,11 +11,13 @@
 ################################################################################
 source [file join [file dirname [file normalize [info script]]] fc_setup.tcl]
 set D   bit_coin
-set OUT $LAB_ROOT/expected/bit_coin_pg
+# BAN=pg (mac dinh) hoac hep: xem pg_bit_coin_sua.tcl. Ban hep con mo khoa o tie.
+set BAN [expr {[info exists env(BAN)] ? $env(BAN) : "pg"}]
+set OUT $LAB_ROOT/expected/bit_coin_$BAN
 set T0  [clock seconds]
 file mkdir $OUT
 file delete -force $OUT/chi_so.txt
-open_lib $LAB_ROOT/checkpoints/${D}_pg.nlib
+open_lib $LAB_ROOT/checkpoints/${D}_$BAN.nlib
 
 # Bon chi so cua cau 23.09, gom dan trong suot lan chay.
 array set CHI_SO {}
@@ -56,7 +58,7 @@ proc qor {nhan} {
 }
 
 proc giai_doan {ten tu den lenh} {
-  global D
+  global D BAN
   set T [clock seconds]
   lab_stamp "BAT DAU $ten"
   if {[catch {
@@ -64,6 +66,13 @@ proc giai_doan {ten tu den lenh} {
     open_block $D/$den
     set lc [get_lib_cells */DFFARX1_HVT]
     set_lib_cell_purpose -include none $lc
+    if {$BAN eq "hep"} {
+      # SAED32 khoa san TIEH, TIEL; khong mo thi bo di day tu keo day VSS toi tung chan
+      set tie [get_lib_cells */TIE*]
+      set_attribute $tie dont_touch false ; set_attribute $tie dont_use false
+      set_lib_cell_purpose -include optimization $tie
+      set_app_options -name opt.tie_cell.max_fanout -value 20
+    }
     puts "LG| $ten : DFFARX1_HVT bi cam, purpose = '[get_attribute -quiet $lc valid_purposes]'"
     uplevel #0 $lenh
     puts "LG| $ten : so o DFFARX1_HVT cuoi giai doan = [sizeof_collection [get_cells -hier -quiet -filter {ref_name == DFFARX1_HVT}]]"
@@ -119,6 +128,7 @@ if {[giai_doan "place_opt" pin_place place_opt {
   size_cell $c_hvt -lib_cell [get_lib_cells */DFFARX1_RVT]
   puts "LG| con lai [sizeof_collection [get_cells -hier -quiet -filter {ref_name == DFFARX1_HVT}]] o DFFARX1_HVT"
   place_opt
+  if {$BAN eq "hep"} { connect_pg_net ; puts "LG| o tie = [sizeof_collection [get_cells -hier -quiet -filter {ref_name=~TIE*}]]" }
   redirect $OUT/congestion_place_opt.rpt  {catch {report_congestion}}
   redirect $OUT/utilization_place_opt.rpt {catch {report_utilization}}
   puts "LG| legality sau place_opt: [dem_legality] vi pham"
@@ -174,10 +184,10 @@ if {[giai_doan "chip_finish" route_opt chip_finish {
   redirect $OUT/drc_chip_finish.rpt {catch {check_routes}}
   redirect $OUT/pg_chip_finish.rpt {check_pg_connectivity}
   puts "LG| hop le: [dem_legality] vi pham"
-  file mkdir $LAB_ROOT/output/bit_coin_pg
-  catch {write_verilog $LAB_ROOT/output/bit_coin_pg/bit_coin.v}
-  catch {write_gds     $LAB_ROOT/output/bit_coin_pg/bit_coin.gds}
-  catch {write_def     $LAB_ROOT/output/bit_coin_pg/bit_coin.def}
+  file mkdir $LAB_ROOT/output/bit_coin_$BAN
+  catch {write_verilog $LAB_ROOT/output/bit_coin_$BAN/bit_coin.v}
+  catch {write_gds     $LAB_ROOT/output/bit_coin_$BAN/bit_coin.gds}
+  catch {write_def     $LAB_ROOT/output/bit_coin_$BAN/bit_coin.def}
 }]} {} else { puts "LG| DUNG o chip_finish" ; exit 1 }
 doc_check_routes $OUT/drc_chip_finish.rpt chip_finish
 
