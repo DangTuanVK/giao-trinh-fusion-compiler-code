@@ -59,7 +59,7 @@ do chuỗi chạy luồng tạo ra, nên chạy chuỗi trước:
 | `chuoi_ccd_off.tcl` | clock_opt với CCD tắt | place_opt_pp | hai nhãn đuôi _noccd | 11 |
 | `chuoi_t15.tcl` | place_opt với chu kỳ 1,5 ns | pin_place | place_opt_t15 | 23 |
 | `chuoi_luong_cam.tcl` | Chạy lại sáu bước với DFFARX1_HVT bị cấm | pin_place | các nhãn đuôi _cam | 14, 23 |
-| `chuoi_bit_slice_mcmm.tcl` | bit_slice với hai corner và mạng nguồn đã sửa | RTL | thư viện bit_slice_mcmm | 6, 8, 13 |
+| `chuoi_bit_slice_mcmm.tcl` | bit_slice với hai corner và mạng nguồn đã sửa; BAN=... cấm ô đệm LVT | RTL | thư viện bit_slice_mcmm | 6, 8, 13 |
 | `eco_hold.tcl` | ECO sửa đường hold mà PrimeTime báo | chip_finish (bit_slice_mcmm) | nhãn eco_hold | 21 |
 
 **Dựng lại mạng nguồn của bit_coin**
@@ -87,7 +87,7 @@ do chuỗi chạy luồng tạo ra, nên chạy chuỗi trước:
 | Script | Việc | Đọc | Sinh ra | Chương |
 |---|---|---|---|---|
 | `ky_duyet_icv.tcl` | Antenna, DRC và chèn kim loại, cần IC Validator | route_opt, chip_finish (bit_slice_mcmm) | bản sao trong run_ky_duyet | 13 |
-| `sua_loi_icv.tcl` | Gỡ lỗi IC Validator bằng signoff_fix_drc và đổi ô đệm | chip_finish (bit_slice_mcmm) | bản sao trong run_ky_duyet | 13 |
+| `sua_loi_icv.tcl` | Gỡ lỗi IC Validator bằng signoff_fix_drc, đổi ô đệm hoặc lấy bản đã cấm ô | chip_finish (bit_slice_mcmm) | bản sao trong run_ky_duyet | 13 |
 | `ky_duyet_fm.tcl` | So RTL với netlist cuối, chạy bằng fm_shell | netlist và SVF | báo cáo | 13, 21 |
 | `fm_eco_chuc_nang.tcl` | So netlist trước và sau một ECO đổi chức năng, chạy bằng fm_shell | hai netlist | báo cáo | 21 |
 | `ky_duyet_pt.tcl` | Tính lại định thời từng corner, chạy bằng pt_shell | netlist, SDC, SPEF | báo cáo | 14, 21 |

@@ -10,13 +10,32 @@
 #   3. mot dai M6 di qua chan VDD cua SRAM.
 # Thu vien rieng (bit_slice_mcmm.nlib) nen khong dung toi checkpoint khac.
 # Xuat netlist, SDC, SPEF va SVF cho Formality va PrimeTime kiem lai.
+#
+# Bien the: BAN=cam_lvt cam NBUFFX4_LVT va NBUFFX8_LVT truoc khi toi uu (hai o co loi
+# M1.W.1 trong hinh hoc); BAN=cam_lvt_lon cam moi NBUFF LVT tu X4 tro len; BAN=cam_lvt_het
+# cam ca ho NBUFF LVT; BAN=doi_chung chay lai y nguyen de so. Tat ca ghi vao
+# lab/run_ky_duyet/$BAN, khong dung toi checkpoint goc.
 ################################################################################
 source [file join [file dirname [file normalize [info script]]] fc_setup.tcl]
 set D   bit_slice
 set LIB $LAB_ROOT/checkpoints/bit_slice_mcmm.nlib
 set OUT $LAB_ROOT/output/mcmm
 set EXP $LAB_ROOT/expected/mcmm
+set BAN [expr {[info exists env(BAN)] ? $env(BAN) : ""}]
+if {$BAN ne ""} {
+  set RUN $LAB_ROOT/run_ky_duyet/$BAN
+  set LIB $RUN/bit_slice_mcmm.nlib ; set OUT $RUN/output ; set EXP $RUN/expected
+}
 file mkdir $OUT $EXP
+proc cam_o {} {
+  switch $::BAN {
+    cam_lvt     { set o {*/NBUFFX4_LVT */NBUFFX8_LVT} }
+    cam_lvt_lon { set o {*/NBUFFX4_LVT */NBUFFX8_LVT */NBUFFX16_LVT */NBUFFX32_LVT} }
+    cam_lvt_het { set o {*/NBUFF*_LVT} }
+    default     { return }
+  }
+  set_lib_cell_purpose -include none [get_lib_cells $o]
+}
 set T0 [clock seconds]
 lab_check_paths
 set_svf $OUT/bit_slice.svf
@@ -25,13 +44,14 @@ proc buoc {ten tu den lenh} {
   global D EXP
   set T [clock seconds]
   if {[catch {
-    if {$tu ne ""} { copy_block -from $D/$tu -to $D/$den ; open_block $D/$den }
+    if {$tu ne ""} { copy_block -from $D/$tu -to $D/$den ; open_block $D/$den ; cam_o }
     uplevel #0 $lenh
   } e]} { puts "MC| $ten THAT BAI: $e" ; return 0 }
   redirect -file $EXP/qor_$den.rpt {report_qor}
   redirect -variable r {report_qor -summary}
   puts "MC| ===== $den, [expr {[clock seconds]-$T}] giay ====="
   puts $r
+  puts "MC| $den : o dem LVT = [get_attribute -quiet [get_cells -hier -quiet -filter {ref_name=~NBUFF*_LVT}] ref_name]"
   save_block ; save_lib
   return 1
 }
