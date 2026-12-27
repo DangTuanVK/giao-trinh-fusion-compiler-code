@@ -87,6 +87,7 @@ do chuỗi chạy luồng tạo ra, nên chạy chuỗi trước:
 | Script | Việc | Đọc | Sinh ra | Chương |
 |---|---|---|---|---|
 | `ky_duyet_icv.tcl` | Antenna, DRC và chèn kim loại, cần IC Validator | route_opt, chip_finish (bit_slice_mcmm) | bản sao trong run_ky_duyet | 13 |
+| `sua_loi_icv.tcl` | Gỡ lỗi IC Validator bằng signoff_fix_drc và đổi ô đệm | chip_finish (bit_slice_mcmm) | bản sao trong run_ky_duyet | 13 |
 | `ky_duyet_fm.tcl` | So RTL với netlist cuối, chạy bằng fm_shell | netlist và SVF | báo cáo | 13, 21 |
 | `fm_eco_chuc_nang.tcl` | So netlist trước và sau một ECO đổi chức năng, chạy bằng fm_shell | hai netlist | báo cáo | 21 |
 | `ky_duyet_pt.tcl` | Tính lại định thời từng corner, chạy bằng pt_shell | netlist, SDC, SPEF | báo cáo | 14, 21 |
